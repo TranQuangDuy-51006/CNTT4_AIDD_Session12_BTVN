@@ -195,6 +195,7 @@ createServer(async (request, response) => {
 
     const existing = db.prepare('SELECT id, status, series_id AS seriesId, date FROM bookings WHERE id = ?').get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+    if (existing.status !== 'booked') return send(response, 409, { error: 'Lịch đã được huỷ' });
 
     let cancelledIds = [];
     if (scope === 'following' && existing.seriesId) {
