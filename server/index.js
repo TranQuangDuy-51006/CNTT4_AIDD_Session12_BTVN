@@ -1,3 +1,4 @@
+import { hasStarted } from '../src/cancellation.js';
 import {randomUUID} from 'node:crypto';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {createServer} from 'node:http';
@@ -193,9 +194,10 @@ createServer(async (request, response) => {
       if (parsed?.scope === 'following') scope = 'following';
     }
 
-    const existing = db.prepare('SELECT id, status, series_id AS seriesId, date FROM bookings WHERE id = ?').get(bookingId);
+    const existing = db.prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?').get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
     if (existing.status !== 'booked') return send(response, 409, { error: 'Lịch đã được huỷ' });
+    if (hasStarted(existing.date, existing.startTime)) return send(response, 409, { error: 'Lịch đã bắt đầu' });
 
     let cancelledIds = [];
     if (scope === 'following' && existing.seriesId) {
