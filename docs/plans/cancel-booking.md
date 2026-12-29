@@ -20,3 +20,8 @@ Test: tạo lịch quá khứ và kiểm từ chối single/following, trạng t
 ## Kiểm tra và phát hành
 
 Cố ý bỏ một quy tắc từ chối trong code, chạy test để xác nhận test trượt rồi khôi phục. Kiểm từng tiêu chí bằng trình duyệt, dữ liệu v0.1, npm test và npm run build. Ghi bằng chứng, CHANGELOG và hướng dẫn triển khai; tag v0.2 ở commit phát hành.
+
+## Tình trạng thực tế
+
+Đã viết test và code cho hai quy tắc, theo các commit test/feat riêng. Không chạy test hoặc ứng dụng theo yêu cầu; chưa có bằng chứng đỏ/xanh hay kết quả pass/fail.
+Chưa thực hiện mutation, kiểm tra trình duyệt, build hoặc phát hành v0.2. Cần các bước kiểm tra này trước khi coi bài hoàn tất.
